@@ -413,11 +413,11 @@
     if(state.mode==="device"){
       const points=deviceReasons();
       const rec=deviceRecommendation();
-      return {title:rec.name,sub:rec.badge,rows,points,script:`“고객님은 ${labels.priority[state.answers.priority]}을 중요하게 선택하셨습니다. ${rec.name}의 관련 특징과 현재 특별가을 중심으로 안내드리겠습니다.”`};
+      return {title:rec.name,sub:rec.badge,rows,points,script:`“고객님께서 가장 중요하게 생각하시는 부분은 ‘${labels.priority[state.answers.priority]}’이군요. ${rec.name}의 관련 기능과 현재 특별가를 안내해 드리겠습니다.”`};
     }
     const list=state.result.products;
     const category=labels.category[state.answers.category];
-    return {title:list.join(" · "),sub:"추천 릴 스틱",rows,points:[`${category} 선택 고객`,`${list[0]}부터 제품 이미지를 보며 안내`, "제품별 가격과 세부 정보는 직원이 직접 설명"],script:`“고객님은 ${category}을 선택하셨습니다. 화면에 표시된 세 제품을 차례로 안내해 드리겠습니다.”`};
+    return {title:list.join(" · "),sub:"추천 릴 스틱",rows,points:[`${category} 선택 고객`,`${list[0]}부터 제품 이미지를 보며 안내`, "제품별 가격과 세부 정보는 직원이 직접 설명"],script:`“고객님께서 ${category}을 선택하셨네요. 화면에 표시된 세 제품을 차례로 안내해 드리겠습니다.”`};
   }
 
   function openGuide(){
@@ -438,12 +438,18 @@
     const p=staffPayload();
     $("staffRecommendation").innerHTML=`<strong>${p.title}</strong><span>${p.sub}</span>`;
     $("staffChoices").innerHTML=p.rows.map(([l,v])=>`<div class="choice-row"><span>${l}</span><strong>${v}</strong></div>`).join("");
-    $("staffPoints").innerHTML=p.points.map(x=>`<span>✓ ${x}</span>`).join("");
+    $("staffPoints").innerHTML=p.points.map(item=>{
+      const content=typeof item==="string" ? item : `<strong>${item.title}</strong> — ${item.copy}`;
+      return `<div><b aria-hidden="true">✓</b><div>${content}</div></div>`;
+    }).join("");
     $("staffScript").textContent=p.script;
+    $("staffModal").hidden=false;
+    $("staffModal").querySelector(".modal-sheet").scrollTop=0;
+    $("staffClose").focus({preventScroll:true});
     const data=loadData();data.staffOpenCount=(data.staffOpenCount||0)+1;saveData(data);
-    $("staffModal").hidden=false;document.body.style.overflow="hidden";
+    document.body.style.overflow="hidden";
   }
-  function closeStaff(){$("staffModal").hidden=true;document.body.style.overflow=""}
+  function closeStaff(){$("staffModal").hidden=true;document.body.style.overflow="";els.staffButton.focus({preventScroll:true})}
 
   function loadData(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{records:[],staffOpenCount:0}}catch(_){return{records:[],staffOpenCount:0}}}
   function saveData(data){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}catch(_){}}

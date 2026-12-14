@@ -897,3 +897,20 @@ body::before{position:fixed;z-index:-1;inset:0;pointer-events:none;content:"";ba
   .guide-static-image-wrap{border-radius:10px}
   .guide-static-image{max-height:calc(98vh - 42px)}
 }
+
+/* Staff mode */
+#staffModal .modal-sheet{background:#0e1320;color:#f7f9ff;word-break:keep-all;overflow-wrap:anywhere;padding:18px clamp(14px,3vw,20px) calc(16px + var(--safe-bottom));overscroll-behavior:contain}
+#staffModal h2{font-size:24px;margin:4px 0 0}
+#staffClose{color:#cbd6e5;width:42px;height:42px}
+#staffRecommendation{background:linear-gradient(105deg,#eafaff,#daf2ff);color:#102d49;padding:14px 17px;margin:16px 0 0;border-radius:17px}
+#staffRecommendation strong{font-size:19px}
+#staffRecommendation span{font-size:13px;color:#225977;font-weight:700}
+#staffModal .staff-section{background:#161e2b;margin:12px 0 0;padding:14px 16px;border-radius:16px}
+#staffModal h3{font-size:16px;margin:0 0 8px}
+#staffChoices .choice-row{padding:7px 0;border-color:#2b3544;line-height:1.45}
+#staffChoices span{color:#c7d1e0;font-size:13px}
+#staffChoices strong{color:#fff;font-size:14px}
+#staffPoints>div{display:flex;gap:7px;background:#e5f7fe;color:#154563;border-radius:11px;font-size:13px;line-height:1.55;padding:9px 11px}
+#staffPoints strong,#staffPoints b{color:#005575;font-weight:800}
+#staffScript{color:#edf3ff;font-size:15px;line-height:1.65}
+#staffDone{margin-top:12px;background:linear-gradient(105deg,#256bc2,#6950ce,#9342b9);color:white}
